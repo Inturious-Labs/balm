@@ -13,7 +13,7 @@
 │                       (Asset Canister)                         │
 │  - Player UI                                                   │
 │  - Discovery Interface                                         │
-│  - Theatre Management                                          │
+│  - Theater Management                                          │
 └────────────────────────────────────────────────────────────────┘
                               │
                               ↓
@@ -22,8 +22,8 @@
 │                        (Orchestrator)                          │
 │                                                                │
 │  ┌──────────────────┐  ┌──────────────────┐                  │
-│  │ User Management  │  │ Theatre Registry │                  │
-│  │ - id.ai auth     │  │ - All Theatres   │                  │
+│  │ User Management  │  │ Theater Registry │                  │
+│  │ - id.ai auth     │  │ - All Theaters   │                  │
 │  │ - Profiles       │  │ - Curator mapping│                  │
 │  └──────────────────┘  └──────────────────┘                  │
 │                                                                │
@@ -45,7 +45,7 @@
         │                     │                     │
         ↓                     ↓                     ↓
 ┌──────────────┐      ┌──────────────┐      ┌──────────────┐
-│  Theatre 1   │      │  Theatre 2   │ ...  │  Theatre N   │
+│  Theater 1   │      │  Theater 2   │ ...  │  Theater N   │
 │  (Bob's)     │      │  (Alice's)   │      │  (Carol's)   │
 │              │      │              │      │              │
 │ - Tracks     │      │ - Tracks     │      │ - Tracks     │
@@ -67,24 +67,24 @@ User → Frontend → Backend → id.ai
               Return Session
 ```
 
-### 2. Theatre Creation Flow
+### 2. Theater Creation Flow
 
 ```
-User → Frontend → Backend:createTheatre()
+User → Frontend → Backend:createTheater()
                      ↓
-              Spawn new Theatre Canister
+              Spawn new Theater Canister
                      ↓
-              Register in Theatre Registry
+              Register in Theater Registry
                      ↓
               Deduct cycle fee from user
                      ↓
-              Return Theatre ID + Canister ID
+              Return Theater ID + Canister ID
 ```
 
 ### 3. Upload Track Flow
 
 ```
-User → Frontend → Theatre Canister:uploadChunk()
+User → Frontend → Theater Canister:uploadChunk()
   (chunks)            ↓
                  Store in stable memory
                       ↓
@@ -98,7 +98,7 @@ User → Frontend → Theatre Canister:uploadChunk()
 ### 4. Play Track Flow
 
 ```
-User → Frontend → Theatre Canister:http_request()
+User → Frontend → Theater Canister:http_request()
                       ↓
                  Stream audio chunks (HTTP Range)
                       ↓
@@ -116,7 +116,7 @@ User → Frontend → Backend:searchTracks()
                      ↓
     Frontend displays results
                      ↓
-    User clicks → Theatre Canister streams audio
+    User clicks → Theater Canister streams audio
 ```
 
 ### 6. Social Action Flow
@@ -126,7 +126,7 @@ User → Frontend → Backend:likeTrack(trackId)
                      ↓
               Update social graph
                      ↓
-              Notify Theatre:incrementLikeCount()
+              Notify Theater:incrementLikeCount()
                      ↓
               Update user's liked tracks
 ```
@@ -134,13 +134,13 @@ User → Frontend → Backend:likeTrack(trackId)
 ### 7. Cycle Top-Up Flow
 
 ```
-User → Frontend → Backend:topUpTheatre(theatreId, amount)
+User → Frontend → Backend:topUpTheater(TheaterId, amount)
                      ↓
               Convert ICP → Cycles (via CMC)
                      ↓
-              Transfer cycles to Theatre Canister
+              Transfer cycles to Theater Canister
                      ↓
-              Theatre:receiveCycles()
+              Theater:receiveCycles()
                      ↓
               Update cycle balance
 ```
@@ -148,7 +148,7 @@ User → Frontend → Backend:topUpTheatre(theatreId, amount)
 ### 8. RSS Feed Request
 
 ```
-Podcast App → Theatre Canister:http_request("/rss.xml")
+Podcast App → Theater Canister:http_request("/rss.xml")
                      ↓
               Generate RSS XML
                      ↓
@@ -160,7 +160,7 @@ Podcast App → Theatre Canister:http_request("/rss.xml")
 ### 9. Social Media Share
 
 ```
-Social Platform → Theatre Canister:http_request("/track/123")
+Social Platform → Theater Canister:http_request("/track/123")
                      ↓
               Generate HTML with Open Graph tags
                      ↓
@@ -171,15 +171,15 @@ Social Platform → Theatre Canister:http_request("/track/123")
 
 ## Canister Communication Patterns
 
-### Backend → Theatre Canister
+### Backend → Theater Canister
 
 **Methods called:**
 - `registerInGlobalIndex()` - Add track to search
-- `getMetadata()` - Fetch Theatre/track info
+- `getMetadata()` - Fetch Theater/track info
 - `notifyCycleWarning()` - Alert low balance
-- `freezeTheatre()` - Disable on 0 cycles
+- `freezeTheater()` - Disable on 0 cycles
 
-### Theatre → Backend Canister
+### Theater → Backend Canister
 
 **Methods called:**
 - `reportUpload(trackId)` - New track uploaded
@@ -190,48 +190,48 @@ Social Platform → Theatre Canister:http_request("/track/123")
 
 **Methods called:**
 - `authenticate(idToken)` - id.ai login
-- `createTheatre(params)` - Spawn new Theatre
+- `createTheater(params)` - Spawn new Theater
 - `searchTracks(query)` - Discovery
 - `likeTrack(trackId)` - Social action
 - `followCurator(curatorId)` - Social action
 - `getUserProfile(userId)` - Fetch profile
 
-### Frontend → Theatre Canister
+### Frontend → Theater Canister
 
 **Methods called:**
 - `http_request(request)` - Stream audio / Get pages
 - `uploadChunk(trackId, chunk)` - Upload audio
-- `getTrackList()` - Fetch Theatre tracks
+- `getTrackList()` - Fetch Theater tracks
 
 ## Data Flow Example: Bob Uploads a Song
 
 ```
-Step 1: Bob clicks "Upload" in his Theatre
+Step 1: Bob clicks "Upload" in his Theater
   Frontend → Validates file (MP3, < 50MB)
 
 Step 2: Frontend chunks file into 2MB pieces
-  Frontend → Theatre:uploadChunk(songId, 0, chunk0)
-  Frontend → Theatre:uploadChunk(songId, 1, chunk1)
-  Frontend → Theatre:uploadChunk(songId, 2, chunk2)
+  Frontend → Theater:uploadChunk(songId, 0, chunk0)
+  Frontend → Theater:uploadChunk(songId, 1, chunk1)
+  Frontend → Theater:uploadChunk(songId, 2, chunk2)
   ...
 
-Step 3: Theatre stores chunks in stable memory
-  Theatre → Stable memory write
-  Theatre → Calculate total size
-  Theatre → Calculate cycle cost
+Step 3: Theater stores chunks in stable memory
+  Theater → Stable memory write
+  Theater → Calculate total size
+  Theater → Calculate cycle cost
 
-Step 4: Theatre notifies Backend
-  Theatre → Backend:registerTrack({
+Step 4: Theater notifies Backend
+  Theater → Backend:registerTrack({
     id: "song-123",
     title: "Blue Monday",
     artist: "Bob",
-    theatreId: "theatre-456",
+    TheaterId: "Theater-456",
     size: 5242880
   })
 
 Step 5: Backend updates global index
   Backend → Add to search index
-  Backend → Add to Bob's Theatre track list
+  Backend → Add to Bob's Theater track list
   Backend → Deduct cycles for storage
 
 Step 6: Backend returns success
@@ -243,8 +243,8 @@ Step 7: Frontend shows confirmation
 
 ## Scalability Considerations
 
-### Horizontal Scaling: Theatres
-- Each Theatre = separate canister
+### Horizontal Scaling: Theaters
+- Each Theater = separate canister
 - No single bottleneck for audio storage
 - Curators pay for their own resources
 - Unlimited total platform capacity
@@ -253,12 +253,12 @@ Step 7: Frontend shows confirmation
 - Global index may need sharding at scale
 - Consider splitting:
   - User Management Canister
-  - Theatre Registry Canister
+  - Theater Registry Canister
   - Social Graph Canister
   - Discovery/Search Canister
 
 ### CDN-like Behavior
-- Theatres are geographically distributed by IC
+- Theaters are geographically distributed by IC
 - Boundary nodes provide edge caching
 - Audio streaming benefits from IC's global network
 
@@ -270,9 +270,9 @@ Step 7: Frontend shows confirmation
 - Principal-based access control
 
 ### Authorization
-- Only Theatre owner can upload/delete
+- Only Theater owner can upload/delete
 - Anyone can read (public by default)
-- Private Theatres (future): ACL-based access
+- Private Theaters (future): ACL-based access
 
 ### Cycle Protection
 - Users pre-pay for storage
@@ -282,19 +282,19 @@ Step 7: Frontend shows confirmation
 ### Content Security
 - Curators liable for their content
 - Report/DMCA system via Backend
-- Backend can blacklist Theatres
+- Backend can blacklist Theaters
 - No platform-wide content scanning
 
 ## Cycle Economics
 
 ### Creation Costs
-- Theatre canister creation: ~1T cycles (one-time)
-- Paid by user during Theatre creation
+- Theater canister creation: ~1T cycles (one-time)
+- Paid by user during Theater creation
 
 ### Storage Costs
 - ~$5 per GB/year in cycles
 - 5MB song ≈ 0.025 ICP/year
-- Deducted from Theatre balance
+- Deducted from Theater balance
 
 ### Compute Costs
 - Uploads: Minimal (one-time)

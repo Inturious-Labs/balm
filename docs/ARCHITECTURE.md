@@ -2,7 +2,7 @@
 
 ## Overview
 
-Balm is a decentralized music player and podcast platform on the Internet Computer. Users can discover, play, and share music without accounts, while registered users can upload their own content to personal "Theatres" (music vaults).
+Balm is a decentralized music player and podcast platform on the Internet Computer. Users can discover, play, and share music without accounts, while registered users can upload their own content to personal "Theaters" (music vaults).
 
 ## High-Level Architecture
 
@@ -24,14 +24,14 @@ Balm is a decentralized music player and podcast platform on the Internet Comput
 │  │         Frontend Canister (Asset)                   │   │
 │  │  - Balm Player UI (VLC-like for music)              │   │
 │  │  - Discovery Interface                              │   │
-│  │  - Theatre Management UI                            │   │
+│  │  - Theater Management UI                            │   │
 │  │  - Social Features (follow/like/bookmark)           │   │
 │  └─────────────────────────────────────────────────────┘   │
 │                          ↓                                  │
 │  ┌─────────────────────────────────────────────────────┐   │
 │  │         Backend Canister (Motoko)                   │   │
 │  │  - User Management (via id.ai)                      │   │
-│  │  - Theatre Management                               │   │
+│  │  - Theater Management                               │   │
 │  │  - Track Metadata & Discovery                       │   │
 │  │  - Social Graph (follows/likes/bookmarks)           │   │
 │  │  - Cycle Accounting & Billing                       │   │
@@ -39,7 +39,7 @@ Balm is a decentralized music player and podcast platform on the Internet Comput
 │  └─────────────────────────────────────────────────────┘   │
 │                          ↓                                  │
 │  ┌─────────────────────────────────────────────────────┐   │
-│  │      Theatre Canisters (Dynamic, User-Owned)        │   │
+│  │      Theater Canisters (Dynamic, User-Owned)        │   │
 │  │  - Audio File Storage (MP3, M4A, etc.)              │   │
 │  │  - HTTP Streaming with Range Requests               │   │
 │  │  - Track Metadata                                   │   │
@@ -64,18 +64,18 @@ Balm is a decentralized music player and podcast platform on the Internet Comput
 
 ## Core Concepts
 
-### 1. Theatre (Music Vault)
-A "Theatre" is a user-owned canister that stores related audio content:
+### 1. Theater (Music Vault)
+A "Theater" is a user-owned canister that stores related audio content:
 - Similar to AWS S3 bucket, but on ICP
 - Contains thematically related songs (e.g., all songs from an artist, podcast episodes)
-- User pays for cycles consumed by their Theatre
-- Each Theatre has its own canister for scalability
+- User pays for cycles consumed by their Theater
+- Each Theater has its own canister for scalability
 - Provides RSS feeds for podcast distribution
 - SEO-optimized pages for discoverability
 
 **Alternative Names Considered:**
 - ~~Vault~~ (too banking-focused)
-- **Theatre** (performance/artistic vibe)
+- **Theater** (performance/artistic vibe)
 - Stage
 - Hall
 - Gallery
@@ -84,8 +84,8 @@ A "Theatre" is a user-owned canister that stores related audio content:
 
 - **Listener**: Anonymous user, can discover and play music
 - **Member**: Registered user (via id.ai), can like/follow/bookmark
-- **Curator**: Member who owns one or more Theatres and uploads content
-- **Theatre**: Collection of audio content owned by a Curator
+- **Curator**: Member who owns one or more Theaters and uploads content
+- **Theater**: Collection of audio content owned by a Curator
 
 ## User Flows
 
@@ -96,7 +96,7 @@ A "Theatre" is a user-owned canister that stores related audio content:
 3. Balm player loads with discovery feed
 4. Bob browses trending/featured/recent content
 5. Bob clicks play on any track
-6. Audio streams directly from Theatre canister
+6. Audio streams directly from Theater canister
 7. No account required!
 ```
 
@@ -110,22 +110,22 @@ A "Theatre" is a user-owned canister that stores related audio content:
 6. Can now like/follow/bookmark content
 ```
 
-### Flow 3: Creating a Theatre
+### Flow 3: Creating a Theater
 ```
 1. Member Bob wants to upload music
-2. Navigates to "Create Theatre"
-3. Enters Theatre details:
+2. Navigates to "Create Theater"
+3. Enters Theater details:
    - Name (e.g., "Bob's Jazz Collection")
    - Description
    - Category (Music/Podcast/Other)
-4. System creates dedicated Theatre canister
-5. Bob becomes the Theatre's Curator
+4. System creates dedicated Theater canister
+5. Bob becomes the Theater's Curator
 6. System prompts for initial cycle funding
 ```
 
 ### Flow 4: Uploading Music
 ```
-1. Curator Bob opens his Theatre
+1. Curator Bob opens his Theater
 2. Clicks "Upload Track"
 3. Selects audio file (MP3, M4A, FLAC, etc.)
 4. Enters metadata:
@@ -134,7 +134,7 @@ A "Theatre" is a user-owned canister that stores related audio content:
    - Album
    - Genre
    - Cover art
-5. File uploads in chunks to Theatre canister
+5. File uploads in chunks to Theater canister
 6. System calculates storage cost in cycles
 7. Track becomes available for playback
 8. Generates shareable URL
@@ -142,14 +142,14 @@ A "Theatre" is a user-owned canister that stores related audio content:
 
 ### Flow 5: Cycle Management
 ```
-1. Bob's Theatre shows cycle balance
+1. Bob's Theater shows cycle balance
 2. System warns when cycles < threshold
 3. Bob clicks "Top Up Cycles"
 4. Payment options:
    - ICP tokens → converted to cycles
    - Direct cycle transfer
-5. Cycles added to Theatre canister
-6. Theatre continues operating
+5. Cycles added to Theater canister
+6. Theater continues operating
 ```
 
 ### Flow 6: Social Features
@@ -157,17 +157,17 @@ A "Theatre" is a user-owned canister that stores related audio content:
 Member actions:
 - Like a track → Saved to "Liked Songs"
 - Follow a Curator → See their new uploads
-- Bookmark a Theatre → Quick access
+- Bookmark a Theater → Quick access
 - Create playlists → Custom collections
 - Share on social media → Open Graph previews
 ```
 
 ### Flow 7: Podcast RSS Feed
 ```
-1. Curator creates Theatre for podcast
+1. Curator creates Theater for podcast
 2. Uploads episodes as tracks
-3. Theatre automatically generates RSS feed
-4. RSS URL: https://{theatre-canister-id}.ic0.app/rss.xml
+3. Theater automatically generates RSS feed
+4. RSS URL: https://{Theater-canister-id}.ic0.app/rss.xml
 5. Curator submits to podcast directories
 6. Listeners subscribe via any podcast app
 7. New episodes auto-appear in feed
@@ -183,7 +183,7 @@ Member actions:
 - Serve JavaScript/CSS/HTML
 - Handle routing
 - Display discovery feed
-- Theatre management UI
+- Theater management UI
 
 **Technology:**
 - React/Vue/Svelte (TBD)
@@ -199,10 +199,10 @@ Member actions:
    - User profiles
    - Principal → User mapping
 
-2. **Theatre Registry**
-   - Track all Theatre canisters
-   - Curator → Theatre mappings
-   - Theatre metadata
+2. **Theater Registry**
+   - Track all Theater canisters
+   - Curator → Theater mappings
+   - Theater metadata
 
 3. **Discovery & Search**
    - Global track index
@@ -213,7 +213,7 @@ Member actions:
 4. **Social Graph**
    - Follows (Curator → Members)
    - Likes (Track → Members)
-   - Bookmarks (Theatre → Members)
+   - Bookmarks (Theater → Members)
    - Playlists
 
 5. **Cycle Accounting**
@@ -245,8 +245,8 @@ type UserRole = {
   #Curator;
 };
 
-type Theatre = {
-  id: TheatreId;
+type Theater = {
+  id: TheaterId;
   canisterId: Principal;
   owner: Principal;
   name: Text;
@@ -267,7 +267,7 @@ type Category = {
 
 type Track = {
   id: TrackId;
-  theatreId: TheatreId;
+  TheaterId: TheaterId;
   title: Text;
   artist: Text;
   album: ?Text;
@@ -291,12 +291,12 @@ type AudioFormat = {
 type SocialAction = {
   #Like: { userId: Principal; trackId: TrackId };
   #Follow: { userId: Principal; curatorId: Principal };
-  #Bookmark: { userId: Principal; theatreId: TheatreId };
+  #Bookmark: { userId: Principal; TheaterId: TheaterId };
 };
 ```
 
-### Theatre Canister (Motoko - Dynamically Created)
-**Purpose**: Store and serve audio files for a specific Theatre
+### Theater Canister (Motoko - Dynamically Created)
+**Purpose**: Store and serve audio files for a specific Theater
 
 **Responsibilities:**
 1. **Audio Storage**
@@ -355,7 +355,7 @@ topUpCycles(amount: Nat) : async ()
 - Streaming: Minimal (HTTP requests are cheap)
 - Upload: One-time cost per file
 
-**Theatre Lifecycle:**
+**Theater Lifecycle:**
 ```
 1. Creation: Free (user pays cycles)
 2. Per track upload: ~0.025 ICP/year in cycles
@@ -369,30 +369,30 @@ topUpCycles(amount: Nat) : async ()
 ```
 1. User deposits ICP to backend canister
 2. Backend converts ICP to cycles via CMC
-3. Cycles transferred to Theatre canister
+3. Cycles transferred to Theater canister
 4. User's balance updated
 ```
 
 **Option 2: Direct Cycle Transfer**
 ```
 1. User has cycles in wallet
-2. Transfers cycles directly to Theatre
-3. Theatre records top-up
+2. Transfers cycles directly to Theater
+3. Theater records top-up
 4. Notifies backend
 ```
 
 ### Billing Alerts
 - Warning at 30% remaining
 - Critical at 10% remaining
-- Freeze Theatre at 0% (read-only mode)
+- Freeze Theater at 0% (read-only mode)
 
 ## SEO & Discoverability
 
 ### Google Bot Support
 
-**Theatre Page:**
+**Theater Page:**
 ```html
-<!-- Server-rendered from Theatre canister -->
+<!-- Server-rendered from Theater canister -->
 <html>
   <head>
     <title>Bob's Jazz Collection | Balm</title>
@@ -466,15 +466,15 @@ topUpCycles(amount: Nat) : async ()
 
 **Track Share:**
 ```
-https://{theatre-canister}.ic0.app/track/{track-id}
+https://{Theater-canister}.ic0.app/track/{track-id}
 → Plays in embedded Balm player
 → Shows Open Graph preview on social media
 ```
 
-**Theatre Share:**
+**Theater Share:**
 ```
-https://{theatre-canister}.ic0.app
-→ Shows Theatre page with all tracks
+https://{Theater-canister}.ic0.app
+→ Shows Theater page with all tracks
 → Social preview with cover art
 ```
 
@@ -487,16 +487,16 @@ https://{backend-canister}.ic0.app/playlist/{playlist-id}
 ## Security Considerations
 
 ### Content Moderation
-- Curators responsible for their Theatre content
+- Curators responsible for their Theater content
 - Report/flag system for DMCA/abuse
-- Backend can blacklist Theatres
+- Backend can blacklist Theaters
 - No centralized content scanning (censorship-resistant)
 
 ### Cycle Griefing Prevention
 - Rate limit uploads per user
-- Maximum Theatre size limits
+- Maximum Theater size limits
 - Cycle balance requirements before upload
-- Auto-archive inactive Theatres
+- Auto-archive inactive Theaters
 
 ### Identity & Privacy
 - id.ai provides pseudonymous identity
@@ -536,12 +536,12 @@ https://{backend-canister}.ic0.app/playlist/{playlist-id}
 - ✅ Project scaffolding
 - ⏳ Architecture design
 - Backend canister with basic user management
-- Single shared Theatre for testing
+- Single shared Theater for testing
 - Simple upload/playback
 
 ### Phase 2: Core Features
 - id.ai integration
-- Personal Theatre creation
+- Personal Theater creation
 - Cycle accounting
 - Social features (like/follow)
 
@@ -552,7 +552,7 @@ https://{backend-canister}.ic0.app/playlist/{playlist-id}
 - Playlists
 
 ### Phase 4: Scaling
-- Dynamic Theatre canister creation
+- Dynamic Theater canister creation
 - SEO optimization
 - RSS feeds
 - Social sharing
@@ -565,18 +565,18 @@ https://{backend-canister}.ic0.app/playlist/{playlist-id}
 
 ## Open Questions
 
-1. **Theatre Naming:** Theatre vs. Stage vs. Gallery vs. Hall?
+1. **Theater Naming:** Theater vs. Stage vs. Gallery vs. Hall?
 2. **Frontend Framework:** React, Vue, or Svelte?
 3. **Audio Player Library:** Howler.js, Plyr, or custom?
 4. **Payment Model:** Pre-pay cycles or post-pay with auto-top-up?
-5. **Content Limits:** Max file size? Max tracks per Theatre?
+5. **Content Limits:** Max file size? Max tracks per Theater?
 6. **Moderation:** Community-driven or admin-controlled?
 
 ## Next Steps
 
-1. Finalize terminology (Theatre vs. alternatives)
+1. Finalize terminology (Theater vs. alternatives)
 2. Design detailed data models
-3. Implement Backend canister with Theatre registry
+3. Implement Backend canister with Theater registry
 4. Build simple upload/playback prototype
 5. Integrate id.ai authentication
 6. Create cycle accounting system

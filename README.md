@@ -12,13 +12,13 @@ Balm provides a platform where:
 
 ## Key Concepts
 
-### Theatres (Music Vaults)
-Users create personal "Theatres" - dedicated canisters that store their audio content. Like AWS S3 buckets, but on the Internet Computer. Each Theatre contains thematically related content (album, podcast series, etc.) and generates its own RSS feed.
+### Theaters (Music Vaults)
+Users create personal "Theaters" - dedicated canisters that store their audio content. Like AWS S3 buckets, but on the Internet Computer. Each Theater contains thematically related content (album, podcast series, etc.) and generates its own RSS feed.
 
 ### User Roles
 - **Listener**: Anonymous users who can discover and play any music
 - **Member**: Registered users (via id.ai) who can like, follow, and bookmark
-- **Curator**: Members who own Theatres and upload content
+- **Curator**: Members who own Theaters and upload content
 
 ## Features (Planned)
 
@@ -31,11 +31,11 @@ Users create personal "Theatres" - dedicated canisters that store their audio co
 ### Social Features
 - **Follow Curators**: Get notified of new uploads
 - **Like Tracks**: Build your personal collection
-- **Bookmark Theatres**: Quick access to favorites
+- **Bookmark Theaters**: Quick access to favorites
 - **Playlists**: Create custom collections (future)
 
 ### Content Creation
-- **Personal Theatres**: Create your own music vault
+- **Personal Theaters**: Create your own music vault
 - **Easy Upload**: Drag-and-drop audio files
 - **Podcast RSS**: Auto-generated feeds for podcast apps
 - **Social Sharing**: Share tracks on Twitter, Facebook, etc.
@@ -50,7 +50,7 @@ Users create personal "Theatres" - dedicated canisters that store their audio co
 ## Technology Stack
 
 - **Backend**: Motoko on Internet Computer
-- **Storage**: IC Stable Memory & Theatre Canisters
+- **Storage**: IC Stable Memory & Theater Canisters
 - **Identity**: DFINITY id.ai (passwordless authentication)
 - **Frontend**: React/Svelte/Vue (TBD) + Asset Canister
 - **Landing Page**: inturious.com (Web2 entry point)
@@ -59,12 +59,12 @@ Users create personal "Theatres" - dedicated canisters that store their audio co
 
 Balm uses a multi-canister architecture for scalability and user ownership:
 
-- **Frontend Canister**: Player UI, discovery interface, Theatre management
-- **Backend Canister**: User management, Theatre registry, social graph, discovery engine
-- **Theatre Canisters**: User-owned canisters for audio storage (dynamically created)
-  - Each Curator can create multiple Theatres
-  - Each Theatre is a separate canister with its own cycle balance
-  - Theatres serve audio via HTTP and generate RSS feeds
+- **Frontend Canister**: Player UI, discovery interface, Theater management
+- **Backend Canister**: User management, Theater registry, social graph, discovery engine
+- **Theater Canisters**: User-owned canisters for audio storage (dynamically created)
+  - Each Curator can create multiple Theaters
+  - Each Theater is a separate canister with its own cycle balance
+  - Theaters serve audio via HTTP and generate RSS feeds
 
 For detailed architecture documentation, see:
 - [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) - Complete system design
