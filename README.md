@@ -10,29 +10,65 @@ Balm provides a platform where:
 - Users can upload and share audio files with friends without copyright concerns
 - Content creators maintain control over their work through decentralized infrastructure
 
+## Key Concepts
+
+### Theatres (Music Vaults)
+Users create personal "Theatres" - dedicated canisters that store their audio content. Like AWS S3 buckets, but on the Internet Computer. Each Theatre contains thematically related content (album, podcast series, etc.) and generates its own RSS feed.
+
+### User Roles
+- **Listener**: Anonymous users who can discover and play any music
+- **Member**: Registered users (via id.ai) who can like, follow, and bookmark
+- **Curator**: Members who own Theatres and upload content
+
 ## Features (Planned)
 
-- **Audio Upload & Storage**: Support for MP3, M4A, and other common audio formats
-- **Streaming Playback**: HTTP-based audio streaming directly from IC canisters
-- **Artist Profiles**: Decentralized identity and artist pages
-- **Podcast RSS**: Generate and host podcast RSS feeds on-chain
-- **Playlist Management**: Create and share playlists
-- **Censorship Resistance**: No single point of control or takedown
-- **Permanent Links**: Content-addressed storage with stable URLs
+### Core Playback
+- **No Account Required**: Anyone can discover and stream music
+- **Universal Format Support**: MP3, M4A, FLAC, OGG, WAV
+- **VLC-like Player**: Simple, powerful music player interface
+- **HTTP Streaming**: Range request support for seeking
+
+### Social Features
+- **Follow Curators**: Get notified of new uploads
+- **Like Tracks**: Build your personal collection
+- **Bookmark Theatres**: Quick access to favorites
+- **Playlists**: Create custom collections (future)
+
+### Content Creation
+- **Personal Theatres**: Create your own music vault
+- **Easy Upload**: Drag-and-drop audio files
+- **Podcast RSS**: Auto-generated feeds for podcast apps
+- **Social Sharing**: Share tracks on Twitter, Facebook, etc.
+- **SEO Friendly**: Google-indexable track pages
+
+### Censorship Resistance
+- **Decentralized**: No single point of control
+- **User-Funded**: Creators pay for their own storage cycles
+- **Permanent URLs**: Content-addressed on Internet Computer
+- **Regional Freedom**: Accessible globally
 
 ## Technology Stack
 
 - **Backend**: Motoko on Internet Computer
-- **Storage**: IC Stable Memory & Asset Canisters
-- **Identity**: Internet Identity integration
-- **Frontend**: (TBD - React/Svelte/Vue)
+- **Storage**: IC Stable Memory & Theatre Canisters
+- **Identity**: DFINITY id.ai (passwordless authentication)
+- **Frontend**: React/Svelte/Vue (TBD) + Asset Canister
+- **Landing Page**: inturious.com (Web2 entry point)
 
 ## Architecture
 
-Balm uses multiple canisters for scalability:
-- **Metadata Canister**: User profiles, track metadata, playlists
-- **Asset Canisters**: Audio file storage (chunked for large files)
-- **RSS Canister**: Podcast feed generation and serving
+Balm uses a multi-canister architecture for scalability and user ownership:
+
+- **Frontend Canister**: Player UI, discovery interface, Theatre management
+- **Backend Canister**: User management, Theatre registry, social graph, discovery engine
+- **Theatre Canisters**: User-owned canisters for audio storage (dynamically created)
+  - Each Curator can create multiple Theatres
+  - Each Theatre is a separate canister with its own cycle balance
+  - Theatres serve audio via HTTP and generate RSS feeds
+
+For detailed architecture documentation, see:
+- [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) - Complete system design
+- [docs/CANISTER_INTERACTIONS.md](./docs/CANISTER_INTERACTIONS.md) - Canister communication patterns
 
 ## Getting Started
 
