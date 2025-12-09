@@ -1,31 +1,38 @@
-# Balm
+# Rivet
 
-A decentralized music player and podcast platform built on the Internet Computer. Balm enables censorship-resistant audio sharing for artists and podcasters, inspired by the peer-to-peer spirit of Napster.
+A decentralized media player and podcast platform built on the Internet Computer. Rivet enables censorship-resistant audio and video sharing for artists, podcasters, and groups, inspired by the peer-to-peer spirit of Napster.
 
 ## Vision
 
-Balm provides a platform where:
+Rivet provides a platform where:
 - Artists can share music without fear of censorship or regional restrictions
 - Podcasters can host RSS feeds with permanent, decentralized storage
-- Users can upload and share audio files with friends without copyright concerns
+- Users can upload and share audio/video files with friends or private groups
+- Private groups can share media accessible only to members (China-accessible, unlike YouTube)
 - Content creators maintain control over their work through decentralized infrastructure
 
 ## Key Concepts
 
-### Theaters (Music Vaults)
-Users create personal "Theaters" - dedicated canisters that store their audio content. Like AWS S3 buckets, but on the Internet Computer. Each Theater contains thematically related content (album, podcast series, etc.) and generates its own RSS feed.
+### Theaters (Media Vaults)
+Users create personal "Theaters" - dedicated canisters that store their media content. Like AWS S3 buckets, but on the Internet Computer. Each Theater contains thematically related content (album, podcast series, video collection) and generates its own RSS feed.
+
+### Visibility Modes
+- **Public**: Discoverable by anyone, indexed in search
+- **Unlisted**: Secret link access (like YouTube unlisted)
+- **Private**: Invite-only access, requires login
 
 ### User Roles
-- **Listener**: Anonymous users who can discover and play any music
-- **Member**: Registered users (via id.ai) who can like, follow, and bookmark
+- **Listener**: Anonymous users who can discover and play public content
+- **Member**: Registered users (via id.ai) who can like, follow, bookmark, and access private Theaters
 - **Curator**: Members who own Theaters and upload content
 
 ## Features (Planned)
 
 ### Core Playback
-- **No Account Required**: Anyone can discover and stream music
-- **Universal Format Support**: MP3, M4A, FLAC, OGG, WAV
-- **VLC-like Player**: Simple, powerful music player interface
+- **No Account Required**: Anyone can discover and stream public content
+- **Audio Format Support**: MP3, M4A, FLAC, OGG, WAV
+- **Video Format Support**: MP4, MKV, WebM (max 500MB per file)
+- **In-Browser Playback**: No app download required
 - **HTTP Streaming**: Range request support for seeking
 
 ### Social Features
@@ -35,17 +42,18 @@ Users create personal "Theaters" - dedicated canisters that store their audio co
 - **Playlists**: Create custom collections (future)
 
 ### Content Creation
-- **Personal Theaters**: Create your own music vault
-- **Easy Upload**: Drag-and-drop audio files
+- **Personal Theaters**: Create your own media vault
+- **Easy Upload**: Drag-and-drop audio/video files
+- **7-Day Free Tier**: Upload free for 7 days, pay to persist
 - **Podcast RSS**: Auto-generated feeds for podcast apps
-- **Social Sharing**: Share tracks on Twitter, Facebook, etc.
-- **SEO Friendly**: Google-indexable track pages
+- **Social Sharing**: Share media on Twitter, Facebook, etc.
+- **SEO Friendly**: Google-indexable media pages
 
 ### Censorship Resistance
 - **Decentralized**: No single point of control
 - **User-Funded**: Creators pay for their own storage cycles
 - **Permanent URLs**: Content-addressed on Internet Computer
-- **Regional Freedom**: Accessible globally
+- **Regional Freedom**: Accessible globally, including from China
 
 ## Technology Stack
 
@@ -57,14 +65,14 @@ Users create personal "Theaters" - dedicated canisters that store their audio co
 
 ## Architecture
 
-Balm uses a multi-canister architecture for scalability and user ownership:
+Rivet uses a multi-canister architecture for scalability and user ownership:
 
 - **Frontend Canister**: Player UI, discovery interface, Theater management
 - **Backend Canister**: User management, Theater registry, social graph, discovery engine
-- **Theater Canisters**: User-owned canisters for audio storage (dynamically created)
+- **Theater Canisters**: User-owned canisters for media storage (dynamically created)
   - Each Curator can create multiple Theaters
   - Each Theater is a separate canister with its own cycle balance
-  - Theaters serve audio via HTTP and generate RSS feeds
+  - Theaters serve audio/video via HTTP and generate RSS feeds
 
 For detailed architecture documentation, see:
 - [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) - Complete system design
@@ -81,8 +89,8 @@ For detailed architecture documentation, see:
 
 ```bash
 # Clone the repository
-git clone https://github.com/Inturious-Labs/balm.git
-cd balm
+git clone https://github.com/Inturious-Labs/rivet.git
+cd rivet
 
 # Install dependencies (when available)
 npm install
@@ -100,7 +108,7 @@ dfx start --background
 dfx deploy
 
 # Check canister status
-dfx canister status balm_backend
+dfx canister status rivet_backend
 ```
 
 ### Testing
@@ -110,7 +118,7 @@ dfx canister status balm_backend
 npm test
 
 # Run integration tests
-dfx canister call balm_backend greet '("Balm")'
+dfx canister call rivet_backend greet '("Rivet")'
 ```
 
 ## Project Status

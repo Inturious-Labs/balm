@@ -1,4 +1,4 @@
-# Balm Canister Interaction Diagram
+# Rivet Canister Interaction Diagram
 
 ## Canister Overview
 

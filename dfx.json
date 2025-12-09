@@ -1,7 +1,7 @@
 {
   "canisters": {
-    "balm_backend": {
-      "main": "src/balm_backend/main.mo",
+    "rivet_backend": {
+      "main": "src/rivet_backend/main.mo",
       "type": "motoko"
     }
   },

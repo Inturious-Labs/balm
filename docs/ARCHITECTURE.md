@@ -1,8 +1,8 @@
-# Balm Architecture Design
+# Rivet Architecture Design
 
 ## Overview
 
-Balm is a decentralized media player and podcast platform on the Internet Computer. Users can discover, play, and share audio and video content without accounts, while registered users can upload their own content to personal "Theaters" (media vaults).
+Rivet is a decentralized media player and podcast platform on the Internet Computer. Users can discover, play, and share audio and video content without accounts, while registered users can upload their own content to personal "Theaters" (media vaults).
 
 ### Key Differentiators
 - **Audio + Video support** — Not just music, but video files (MP4, MKV) with 500MB file size limit
@@ -18,7 +18,7 @@ Balm is a decentralized media player and podcast platform on the Internet Comput
 │                  (Landing Page - Web2)                      │
 │                                                             │
 │  ┌──────────────────────────────────────────────────────┐  │
-│  │  "Enter Balm" Button                                 │  │
+│  │  "Enter Rivet" Button                                 │  │
 │  │  → Links to IC Canister Frontend                     │  │
 │  └──────────────────────────────────────────────────────┘  │
 └─────────────────────────────────────────────────────────────┘
@@ -28,7 +28,7 @@ Balm is a decentralized media player and podcast platform on the Internet Comput
 │                                                             │
 │  ┌─────────────────────────────────────────────────────┐   │
 │  │         Frontend Canister (Asset)                   │   │
-│  │  - Balm Player UI (audio + video playback)          │   │
+│  │  - Rivet Player UI (audio + video playback)          │   │
 │  │  - Discovery Interface                              │   │
 │  │  - Theater Management UI                            │   │
 │  │  - Social Features (follow/like/bookmark)           │   │
@@ -133,8 +133,8 @@ A "Theater" is a user-owned canister that stores related media content:
 ### Flow 1: Anonymous Discovery & Playback
 ```
 1. Bob visits inturious.com landing page
-2. Clicks "Enter Balm" → Redirects to IC canister
-3. Balm player loads with discovery feed
+2. Clicks "Enter Rivet" → Redirects to IC canister
+3. Rivet player loads with discovery feed
 4. Bob browses trending/featured/recent PUBLIC content
 5. Bob clicks play on any track or video
 6. Media streams directly from Theater canister
@@ -255,7 +255,7 @@ Member actions:
 **Purpose**: Serve static assets and UI
 
 **Responsibilities:**
-- Host Balm player interface
+- Host Rivet player interface
 - Serve JavaScript/CSS/HTML
 - Handle routing
 - Display discovery feed
@@ -540,7 +540,7 @@ cleanupExpired() : async Nat  // returns count of deleted items
 <!-- Server-rendered from Theater canister -->
 <html>
   <head>
-    <title>Bob's Jazz Collection | Balm</title>
+    <title>Bob's Jazz Collection | Rivet</title>
     <meta name="description" content="...">
 
     <!-- Open Graph -->
@@ -566,7 +566,7 @@ cleanupExpired() : async Nat  // returns count of deleted items
 ```html
 <html>
   <head>
-    <title>Blue Monday - Bob | Balm</title>
+    <title>Blue Monday - Bob | Rivet</title>
 
     <!-- Open Graph Music -->
     <meta property="og:type" content="music.song">
@@ -584,7 +584,7 @@ cleanupExpired() : async Nat  // returns count of deleted items
 ```html
 <html>
   <head>
-    <title>Badminton Match Finals - Bob | Balm</title>
+    <title>Badminton Match Finals - Bob | Rivet</title>
 
     <!-- Open Graph Video -->
     <meta property="og:type" content="video.other">
@@ -635,7 +635,7 @@ cleanupExpired() : async Nat  // returns count of deleted items
 **Public Media Share:**
 ```
 https://{Theater-canister}.ic0.app/media/{media-id}
-→ Plays in embedded Balm player
+→ Plays in embedded Rivet player
 → Shows Open Graph preview on social media
 → Works for audio and video
 ```
